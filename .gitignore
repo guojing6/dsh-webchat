@@ -2,7 +2,13 @@ node_modules/
 
 # 本地 npm 凭证，绝不提交
 .npmrc
+.npmrc.local
+.gh-config/
+
+# 本地 npm 缓存（沙箱内发布会用到）
+.npm-cache/
 
 # 打包产物与临时工作目录
 *.tgz
 .tmp-*/
+.acl-recovery/

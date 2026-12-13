@@ -1,7 +1,7 @@
 {
   "name": "@guojing6/dsh-webchat",
-  "version": "4.5.3",
-  "description": "DeepSeek Harness Desktop client plugin: one right-sidebar tab for 7 web AI chat sites (DeepSeek, Qwen, Doubao, Kimi, Zhipu, ChatGPT, Z.ai), with a provider switcher, per-site visibility toggles, custom sites with confirmed deletion, reordering, guide card, Ctrl+Q and a session-header button. Desktop-only; the Web surface registers no UI.",
+  "version": "4.7.0",
+  "description": "DeepSeek Harness Desktop client plugin: one right-sidebar AI Chat tab for 5 web AI sites (DeepSeek, Qwen, Doubao, Kimi, Zhipu), with a provider switcher, per-site visibility toggles, custom sites with confirmed deletion, reordering, guide card, Ctrl+Q and a session-header button. Desktop-only; the Web surface registers no UI.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -22,7 +22,7 @@
   ],
   "icon": "./icon.svg",
   "engines": {
-    "dsh": ">=0.2.1-alpha.3 <0.2.3-0"
+    "dsh": ">=0.2.1-alpha.3 <0.4.0-0"
   },
   "dsh": {
     "manifestVersion": 1,
@@ -42,9 +42,7 @@
     "qwen",
     "doubao",
     "kimi",
-    "zhipu",
-    "chatgpt",
-    "zai"
+    "zhipu"
   ],
   "license": "MIT",
   "repository": {
