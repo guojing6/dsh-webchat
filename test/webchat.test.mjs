@@ -633,7 +633,7 @@ function createCookieJar(initial = "") {
 
 test("manifest, patch and server entry are consistent", () => {
   assert.equal(packageJson.name, PLUGIN_ID);
-  assert.equal(packageJson.version, "4.7.0");
+  assert.equal(packageJson.version, "4.8.0");
   assert.equal(packageJson.type, "module");
   assert.equal(packageJson.main, "lib/index.js");
   assert.equal(packageJson.dsh.manifestVersion, 1);
@@ -649,8 +649,13 @@ test("manifest, patch and server entry are consistent", () => {
   assert.ok(packageJson.files.includes("lib/client.js"));
   assert.ok(admitsVersion("0.2.2-rc.5", packageJson.engines.dsh));
   assert.ok(admitsVersion("0.3.0-rc.1", packageJson.engines.dsh));
+  assert.ok(admitsVersion("0.3.0-rc.5", packageJson.engines.dsh));
   assert.ok(admitsVersion("0.3.0", packageJson.engines.dsh));
+  assert.ok(!admitsVersion("0.4.0-alpha.1", packageJson.engines.dsh));
   assert.ok(!admitsVersion("0.4.0-rc.1", packageJson.engines.dsh));
+  assert.equal(packageJson.repository.url, "git+https://github.com/guojing6/dsh-webchat.git");
+  assert.equal(packageJson.homepage, "https://github.com/guojing6/dsh-webchat#readme");
+  assert.equal(packageJson.bugs.url, "https://github.com/guojing6/dsh-webchat/issues");
   assert.match(patchSource, /id:\s*webchat-entry/);
   assert.match(patchSource, /name:\s*'@guojing6\/dsh-webchat'/);
   assert.match(serverSource, /export function apply/);

@@ -42,8 +42,8 @@ DeepSeek Harness **Desktop** 客户端插件：把 **5 个内置 AI Chat 对话�
 
 ## 兼容性
 
-- 按 DSH **0.3.0-rc.1** 复核；`engines.dsh` 声明为 `>=0.2.1-alpha.3 <0.4.0-0`。
-- 0.3 起 Desktop 通过 `window.dshDesktop.protocolVersion` 标记浏览器桥协议；插件只在协议为 `1`（或旧版未声明协议）时使用 `window.dshDesktop.browser`。
+- 按 DSH **0.3.0-rc.5** 复核；`engines.dsh` 声明为 `>=0.2.1-alpha.3 <0.4.0-0`（保留 0.2.x 兼容，同时接受 0.3 系列与 `0.3.0` 正式版）。
+- 0.3 起 Desktop 通过 `window.dshDesktop.protocolVersion` 标记浏览器桥协议；插件只在协议为 `1`（或旧版未声明协议）时使用 `window.dshDesktop.browser`。**0.3.0-rc.5** 仍使用协议 `1`：`acquire("dsh-webchat")` 返回 `{ lease, partition }`，`<webview>` 以 `about:blank#<lease>` 作为 `src` 并绑定同一 `partition`，释放时调用 `release(lease)`。
 - 插件 manifest 的 `dsh.client.platform` 只能是 `"web"`（Desktop 与 Web 共用同一份前端 bundle），所以“仅 Desktop”是在运行时用 `dsh-app://` / `data-platform` 判定的，不是 manifest 字段。
 - 依赖的宿主契约：`ctx.sidebarRightTabs.register`、`ctx.sidebarRight.openTab` / `commandTarget`、`sidebar.right.pane.tab` 与 `.title` 两个按 id 分发的槽位、`conversation.session.header.utilities`、`ctx.shortcuts.register`、`ctx.locale.register/bind`、`window.dshDesktop.browser`（`acquire` / `release` / `onOpenRequested`）。
 
@@ -112,6 +112,7 @@ npm test        # node --test，33 个用例
 
 ## 版本历史
 
+- **4.8.0**：复核适配 DSH **0.3.0-rc.5**：Desktop 浏览器桥协议仍为 `1`，`{ lease, partition }` 租约绑定、右侧栏、快捷键与本地化契约均保持兼容；`engines.dsh` 保持 `>=0.2.1-alpha.3 <0.4.0-0`，测试补齐 rc.5 版本范围、0.4 alpha 拒绝和协议回归，并修正 npm 包中 GitHub 仓库、主页与 issue 链接。
 - **4.7.0**：适配 DSH **0.3.0-rc.1**：`engines.dsh` 放宽到 `<0.4.0-0`，显式检查 Desktop 浏览器桥的 `protocolVersion`（协议 `1`），保持 0.2.x 旧壳兼容；测试覆盖 0.3 版本范围与错误协议。
 - **4.6.0**：按用户要求只保留 DeepSeek、通义千问、豆包、Kimi、智谱清言五个内置站点，删除 ChatGPT 与 Z.ai；同步移除对应图标、文案与测试样本，默认启用集合缩减为 5 个。
 - **4.5.4**：标签名、guide 卡片和快捷键标签由“网页版 AI”改为“AI Chat”，英文文案同步为 `AI Chat` / `Open AI Chat`。
